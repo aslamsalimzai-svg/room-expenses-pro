@@ -58,7 +58,7 @@ function App(){
  async function saveExpense(e){
   e.preventDefault();setError('');
   const payload={amount:Number(form.amount),description:form.description.trim(),spent_on:form.spent_on};
-  let q=editing?supabase.from('expenses').update(payload).eq('id',editing.id):supabase.from('expenses').insert(payload);
+  let q=editing?supabase.from('expenses').update(payload).eq('id',editing.id):supabase.from('expenses').insert({...payload,user_id:session.user.id});
   const {error}=await q;
   if(error)setError(error.message);
   else{
