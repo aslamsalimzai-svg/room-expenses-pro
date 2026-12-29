@@ -77,7 +77,7 @@ function App(){
 
  async function createUser(e){
   e.preventDefault();setError('');
-  const {data:{session:s}}=await supabase.auth.getSession();
+  const {data:{session:s}}=await supabase.auth.getSession();if(!s){setError('لومړی له اډمین حساب سره ننوزئ.');return;}
   const {data,error}=await supabase.functions.invoke('admin-users',{
    body:{action:'create',...userForm},
    headers:{Authorization:`Bearer ${s.access_token}`}
